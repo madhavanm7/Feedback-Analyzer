@@ -2,8 +2,6 @@ package com.feedbackloop.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 /**
  * Tenant / Organization entity for multi-tenant SaaS.
@@ -25,8 +23,8 @@ public class Tenant {
     @Column(nullable = false, length = 50)
     private String plan = "free";
 
-    @Column(columnDefinition = "jsonb")
-    private Map<String, Object> settings = new LinkedHashMap<>();
+    @Column(columnDefinition = "JSON")
+    private String settings;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
@@ -47,8 +45,8 @@ public class Tenant {
     public String getPlan() { return plan; }
     public void setPlan(String plan) { this.plan = plan; }
 
-    public Map<String, Object> getSettings() { return settings; }
-    public void setSettings(Map<String, Object> settings) { this.settings = settings; }
+    public String getSettings() { return settings; }
+    public void setSettings(String settings) { this.settings = settings; }
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
