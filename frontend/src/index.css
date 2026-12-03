@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-ink text-paper;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply m-0 p-0 bg-ink text-paper antialiased;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ffffff;
+  }
+
+  /* Remove default focus outlines only if replaced by custom focus-visible */
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-ink rounded-sm;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-paper bg-signal hover:bg-green-600 focus-visible:ring-2 focus-visible:ring-signal rounded-sm transition-colors duration-150;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-paper bg-dim hover:bg-gray-700 focus-visible:ring-2 focus-visible:ring-mute rounded-sm transition-colors duration-150;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-paper bg-alert hover:bg-red-600 focus-visible:ring-2 focus-visible:ring-alert rounded-sm transition-colors duration-150;
+    border: none;
+    cursor: pointer;
+  }
+
+  .input {
+    @apply block w-full px-3 py-2 text-sm text-paper bg-dim border border-mute focus-visible:border-signal focus-visible:ring-1 focus-visible:ring-signal rounded-sm transition-colors duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-paper mb-1;
+  }
+
+  .card {
+    @apply p-4 rounded-sm bg-dim;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
